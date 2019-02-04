@@ -1,0 +1,1 @@
+* Link to [TextCNN Experiment Results](https://github.com/hbahadirsahin/nlp-experiments-in-pytorch/wiki/Experiment-Results-(TextCNN))
