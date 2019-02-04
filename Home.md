@@ -1,1 +1,2 @@
-
+* Root link to [experiment results](https://github.com/hbahadirsahin/nlp-experiments-in-pytorch/wiki/Experiment-Result-Links).
+* Root link to [previous updates](https://github.com/hbahadirsahin/nlp-experiments-in-pytorch/wiki/Previous-Update-Links).
