@@ -1,8 +1,24 @@
-## Previous Updates
+## January 2019 Updates
 
-In this title, I will save the previous updates for me and the visitors to keep track.
+#### 31-01-2019
 
-### January 2019
+- Huge NER task and bugfix update is pushed tonight.
+- I have not implemented performance metrics for NER, yet. 
+- Before details, I only tested whether training and evaluating flows are working (and they are). But, I do not guarantee NER models will provide good result for now. Hopefully, I will make necessary checks regarding to performance in upcoming days. 
+- Updates:
+  - LSTM.py is updated. I created an "LSTMBase" object to prevent myself from c/p'ing same constructor initializations. Similar changes will be applied to other models, soon.
+  - LSTMCRF is added into LSTM.py. Change "config.json/training_properties/learner" to "lstmcrf" to use it. Other "modelnameCRF" objects will be added for the rest of the models in future.
+  - "single_model_ner_trainer.py" and "single_model_ner_evaluator.py" are created for NER tasks.
+  - Trainer end Evaluator factories are updated w.r.t. newly added flows.
+  - CRF.py is updated w.r.t. runtime exceptions =)
+  - DatasetLoader is updated to add "<start>" and "<end>" tags as init and end_of_sentence tokens. 
+  - DatasetLoader is updated to fill its fields w.r.t. "task" selected. 
+  - DatasetLoader is updated to build its vocabulary from whole dataset (it was built by using training set only, but it has major problematic effects on NER training). My reference is an issue and its responses in AllenNLP's github =)
+  - Updates in "requirement.txt". Note that DO NOT USE GENSIM==3.7.0 since it has a major bug related to loading FastText models! 
+- Bugfixes:
+  - I had to make another fix in "torchtext" code. Please check updated "changes in the torchtext.txt" file. I don't know why but if a sentence has a quotation mark that isn't closed, torchtext assumes everything between the first and second quotation marks is a single data point (I found out that there were sentences with +1000 words in my NER tests). By c/p'ing the latest change to the respective method, you can fix this bug.
+  - If selected training task is "NER", I forbid the usage of stop word elimination in preprocessing (sentence and tag lengths do not match otherwise).
+  - Bugfix in LSTM and GRU initialization.
 
 ####  29-01-2019
 
